@@ -14,7 +14,7 @@ export function Rich({ parts }) {
   })
 }
 
-const isCombo = value => !value.includes('/') && !value.includes(' ') && !value.includes('<')
+const isCombo = value => !value.startsWith('/') && !value.includes(' ') && !value.includes('<')
 
 export function Key({ combo }) {
   if (!isCombo(combo)) return <code className="inline-code">{combo}</code>
