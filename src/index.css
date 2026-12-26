@@ -721,7 +721,7 @@ kbd {
   overflow: hidden;
   white-space: nowrap;
   max-width: 0;
-  animation: typing 0.9s steps(13) 0.5s forwards;
+  animation: typing 0.8s steps(13) 0.25s forwards;
 }
 .mock-caret {
   display: inline-block;
@@ -735,7 +735,7 @@ kbd {
 .mock-line--err {
   color: var(--rose);
   opacity: 0;
-  animation: fade-in 0.35s 1.5s forwards;
+  animation: fade-in 0.3s 0.95s forwards;
 }
 .mock-x {
   margin-right: 7px;
@@ -749,7 +749,7 @@ kbd {
   border-radius: 8px;
   background: linear-gradient(155deg, rgba(76, 227, 201, 0.1), rgba(47, 168, 216, 0.04));
   opacity: 0;
-  animation: rise 0.6s 1.95s var(--ease) forwards;
+  animation: rise 0.55s 1.2s var(--ease) forwards;
 }
 .mock-agent-head {
   display: flex;
@@ -835,7 +835,7 @@ kbd {
 .mock-status-warn {
   color: var(--amber);
   opacity: 0;
-  animation: fade-in 0.35s 2.5s forwards;
+  animation: fade-in 0.3s 1.75s forwards;
 }
 .mock-status-right {
   margin-left: auto;
