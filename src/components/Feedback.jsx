@@ -1,64 +1,71 @@
 import Section from './Section.jsx'
-import { LINKS } from '../data.js'
+import { Rich } from './Rich.jsx'
+import { LOG_STEPS, LINKS } from '../data.js'
 
 export default function Feedback() {
   return (
     <Section
       id="feedback"
-      index="08 / 反馈"
-      title="与社区一起迭代"
-      lead={
-        <>
-          Intelligent Terminal 目前处于实验阶段，作为独立应用安装在你现有的 Windows Terminal
-          旁边——如果不希望终端中包含智能体，对你而言一切照旧。如果你有功能请求或发现了 bug，请在
-          GitHub 上<a href={LINKS.issues} target="_blank" rel="noreferrer">提交 issue</a>。
-        </>
-      }
+      index="09"
+      kicker="FEEDBACK"
+      title="实验阶段，一起迭代"
+      lead="它作为独立应用装在现有 Windows Terminal 旁边：不想要终端里的智能体，一切照旧。功能请求或 bug 都走 issue。"
     >
-      <div className="feedback-grid reveal">
-        <div className="log-term">
-          <div className="term-bar">
-            <span className="term-dot on" />
-            <span className="term-dot" />
-            <span className="term-dot" />
-            <span className="term-title">COLLECT LOGS / 收集诊断日志</span>
+      <div className="feedback">
+        <div className="logpanel reveal">
+          <div className="logpanel-bar">
+            <span className="logpanel-dots" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            收集诊断日志
           </div>
-          <ol>
-            <li>
-              <span>
-                使用 <kbd>Ctrl+Shift+P</kbd> 打开命令面板
-              </span>
-            </li>
-            <li>
-              <span>搜索「Report a bug (collect logs)」（报告 bug（收集日志））</span>
-            </li>
-            <li>
-              <span>生成包含错误日志的 ZIP 文件，并在文件资源管理器中打开</span>
-            </li>
-            <li>
-              <span>将该 ZIP 附加到 issue，以便结合完整上下文进行调查</span>
-            </li>
+          <ol className="logpanel-steps">
+            {LOG_STEPS.map((parts, i) => (
+              <li key={i}>
+                <span className="logpanel-text">
+                  <Rich parts={parts} />
+                </span>
+              </li>
+            ))}
           </ol>
+          <img
+            className="logpanel-shot"
+            src={`${import.meta.env.BASE_URL}img/intelligent-terminal-collect-logs.webp`}
+            alt="命令面板中显示 Report a bug (collect logs) 命令"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
-        <div className="feedback-text">
-          <div>
+
+        <div className="feedback-copy">
+          <div className="feedback-item reveal">
             <h3>构建代码</h3>
             <p>
-              构建 Intelligent Terminal 与构建 Windows Terminal 相同。先决条件、构建说明和调试步骤请参阅{' '}
-              <a href={`${LINKS.terminalRepo}#developer-guidance`} target="_blank" rel="noreferrer">
-                Windows Terminal 的开发者指南
+              与构建 Windows Terminal 相同。先决条件、构建步骤与调试方式见{' '}
+              <a href={LINKS.terminalDevGuidance} target="_blank" rel="noreferrer">
+                Windows Terminal 开发者指南
               </a>
-              ；本地开发/构建见{' '}
+              ；本仓库的本地开发见{' '}
               <a href={LINKS.localDev} target="_blank" rel="noreferrer">quick-start-local-dev</a>。
             </p>
           </div>
-          <div>
-            <h3>贡献</h3>
+          <div className="feedback-item reveal">
+            <h3>参与贡献</h3>
             <p>
-              在开始某项功能/修复之前，请阅读并遵循{' '}
+              动手改功能或修复之前，先读{' '}
               <a href={LINKS.contributing} target="_blank" rel="noreferrer">Windows Terminal 贡献者指南</a>
-              ——贡献流程是相同的。我们很高兴与你——我们出色的社区——并肩协作。
+              ——流程一致。也欢迎先在 issue 里对一下思路。
             </p>
+          </div>
+          <div className="feedback-cta">
+            <a className="btn btn-primary" href={LINKS.issues} target="_blank" rel="noreferrer">
+              提交 issue
+            </a>
+            <a className="btn btn-ghost" href={LINKS.faq} target="_blank" rel="noreferrer">
+              阅读 FAQ
+            </a>
           </div>
         </div>
       </div>

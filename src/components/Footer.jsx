@@ -1,55 +1,27 @@
-import { LINKS } from '../data.js'
-
-const COLS = [
-  {
-    title: 'RESOURCES',
-    links: [
-      ['GitHub 代码仓库', LINKS.repo],
-      ['发布博客文章', LINKS.blog],
-      ['常见问题（FAQ）', LINKS.faq],
-      ['Agent Client Protocol', LINKS.acp],
-      ['GitHub Copilot CLI', LINKS.copilotCli],
-    ],
-  },
-  {
-    title: 'CONTRIBUTE',
-    links: [
-      ['提交 Issue', LINKS.issues],
-      ['贡献者指南', LINKS.contributing],
-      ['本地开发指南', LINKS.localDev],
-    ],
-  },
-  {
-    title: 'LEGAL',
-    links: [
-      ['行为准则', LINKS.coc],
-      ['行为准则 FAQ', LINKS.cocFaq],
-      ['安全 SECURITY.md', LINKS.security],
-      ['隐私声明', LINKS.privacyStatement],
-      ['商标与品牌指南', LINKS.trademarks],
-    ],
-  },
-]
+import { FOOTER_COLS, LINKS, VERSION } from '../data.js'
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        <div className="footer-word" aria-hidden="true">
-          INTELLIGENT<b>_</b>TERMINAL
-        </div>
+        <p className="footer-word" aria-hidden="true">
+          Intelligent<b>_</b>Terminal
+        </p>
+
         <div className="footer-grid">
-          <div className="footer-col">
-            <h4>ABOUT</h4>
-            <p className="footer-desc">
-              Windows Terminal 的实验性分支，内置原生智能体集成。本站为基于官方 README
-              整理的中文介绍页面，非 Microsoft 官方网站，一切以{' '}
-              <a href={LINKS.repo} target="_blank" rel="noreferrer">官方仓库</a>为准。
+          <div className="footer-about">
+            <p>
+              Windows Terminal 的实验性分支，内置原生智能体集成。ACP 智能体在你的窗口里读上下文、给建议，
+              执行与否始终由你决定。
+            </p>
+            <p className="footer-meta">
+              v{VERSION} · React · Vite · Bun
             </p>
           </div>
-          {COLS.map(col => (
-            <div className="footer-col" key={col.title}>
-              <h4>{col.title}</h4>
+
+          {FOOTER_COLS.map(col => (
+            <nav className="footer-col" key={col.title} aria-label={col.title}>
+              <h2 className="footer-col-title">{col.title}</h2>
               <ul>
                 {col.links.map(([label, href]) => (
                   <li key={href}>
@@ -59,12 +31,16 @@ export default function Footer() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
         </div>
+
         <div className="footer-bottom">
-          <span>© 2026 — REACT + VITE + BUN</span>
-          <span>MICROSOFT 商标与标志的授权使用须遵循 Microsoft 商标与品牌指南</span>
+          <p>© 2026 Intelligent Terminal</p>
+          <p>
+            Microsoft 商标与标志的授权使用须遵循{' '}
+            <a href={LINKS.trademarks} target="_blank" rel="noreferrer">Microsoft 商标与品牌指南</a>
+          </p>
         </div>
       </div>
     </footer>

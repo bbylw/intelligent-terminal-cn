@@ -1,12 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Intelligent Terminal">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="64" y2="64">
-      <stop offset="0" stop-color="#4da3ff"/>
-      <stop offset="1" stop-color="#b18cff"/>
+    <linearGradient id="agent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4be3c9" />
+      <stop offset="1" stop-color="#1f8fbd" />
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#0a0d14"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="url(#g)" stroke-width="3"/>
-  <path d="M16 22 L28 32 L16 42" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="34" y1="44" x2="50" y2="44" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/>
+  <rect x="2.5" y="8.5" width="41" height="41" rx="7" fill="#151a20" stroke="#3b444f" stroke-width="1.5" />
+  <path d="M2.5 15.5a7 7 0 0 1 7-7h27a7 7 0 0 1 7 7V16h-41z" fill="#242b34" />
+  <path d="M11 27.5 17.5 34 11 40.5" fill="none" stroke="#e9eef0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="27" y="27" width="31" height="31" rx="9.5" fill="url(#agent)" stroke="#06070a" stroke-width="3" />
+  <path d="M42.5 33c1.4 4.6 3.4 6.6 8 8-4.6 1.4-6.6 3.4-8 8-1.4-4.6-3.4-6.6-8-8 4.6-1.4 6.6-3.4 8-8z" fill="#062b2c" />
 </svg>
