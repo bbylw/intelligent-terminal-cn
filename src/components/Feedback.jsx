@@ -1,6 +1,6 @@
 import Section from './Section.jsx'
 import { Rich } from './Rich.jsx'
-import { LOG_STEPS, LINKS } from '../data.js'
+import { IMAGES, LOG_STEPS, LINKS } from '../data.js'
 
 export default function Feedback() {
   return (
@@ -32,7 +32,7 @@ export default function Feedback() {
           </ol>
           <img
             className="logpanel-shot"
-            src={`${import.meta.env.BASE_URL}img/intelligent-terminal-collect-logs.webp`}
+            src={IMAGES.collectLogs}
             alt="命令面板中显示 Report a bug (collect logs) 命令"
             loading="lazy"
             decoding="async"
